@@ -6,8 +6,10 @@ ENV_FILE ?= $(ROOT_DIR)/.env.production
 COMPOSE_FILE ?= $(ROOT_DIR)/docker-compose.prod.yml
 BACKEND_IMAGE ?= ghcr.io/your-org/identify-voice-backend
 CLIENT_IMAGE ?= ghcr.io/your-org/identify-voice-client
-BACKEND_IMAGE_TAG ?= latest
-CLIENT_IMAGE_TAG ?= latest
+# Backward compatibility for deployment packages that still define IMAGE_TAG.
+IMAGE_TAG ?= latest
+BACKEND_IMAGE_TAG ?= $(IMAGE_TAG)
+CLIENT_IMAGE_TAG ?= $(IMAGE_TAG)
 CLIENT_PORT ?= 8080
 CLIENT_API_BASE_URL ?= /api/v1
 
@@ -15,6 +17,7 @@ export ENV_FILE
 export COMPOSE_FILE
 export BACKEND_IMAGE
 export CLIENT_IMAGE
+export IMAGE_TAG
 export BACKEND_IMAGE_TAG
 export CLIENT_IMAGE_TAG
 export CLIENT_PORT
